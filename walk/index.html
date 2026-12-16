@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ТОЛК · 64 м² · 3D-прогулка</title><meta name="description" content="Виртуальная прогулка по квартире площадью 64 м² по видео показа. Концепция интерьера, планировка примерная."><meta property="og:title" content="ТОЛК · 64 м² · 3D-прогулка"><meta property="og:description" content="Виртуальная прогулка по квартире площадью 64 м² по видео показа. Концепция интерьера, планировка примерная."><meta property="og:image" content="https://skyfreemaan.github.io/tolk-demo/walk/assets/room-0.jpg"><link rel="preload" href="assets/rooms-day.webp" as="image" crossorigin><link rel="preload" href="assets/rooms-night.webp" as="image" crossorigin><link rel="icon" href="data:,"><link rel="preload" href="assets/interior-v3.bin" as="fetch" crossorigin><link rel="preload" href="assets/garden.jpg" as="image" crossorigin>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#282722;color:#fff;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden;user-select:none;touch-action:none}
+button{border:none;font:inherit;color:inherit;cursor:pointer;background:none;padding:0;outline-offset:3px}
+#view{position:fixed;inset:0;cursor:grab;width:100%;height:100%}#view:active{cursor:grabbing}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#271e169c,transparent 24%,transparent 73%,#1d150f68)}
+#head{position:fixed;left:28px;top:24px;text-shadow:0 1px 9px #24160860}
+.small{text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:600;line-height:1.55}
+#place{font:normal clamp(26px,3vw,44px) Georgia,serif;letter-spacing:-.7px;display:flex;align-items:center;gap:14px;margin:6px 0}
+#place:after{content:'';border:solid white;border-width:0 1.6px 1.6px 0;width:8px;height:8px;transform:rotate(45deg);margin-top:-6px}
+#tools{position:fixed;right:26px;top:24px;display:flex;gap:8px}
+.pill,#mapwrap,#menu,#help,#stick{background:#24251fd9;backdrop-filter:blur(19px);border:1px solid #fff3;box-shadow:0 6px 25px #2114021f;border-radius:22px}
+.pill{display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;gap:9px;padding:0 14px;font-weight:500;transition:background .2s}
+button:hover{background:#696858bd}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#mapwrap{position:fixed;bottom:24px;left:26px;padding:14px 12px 8px;border-radius:18px}
+#mapwrap .small{margin-left:6px;display:flex;justify-content:space-between;align-items:center}
+#mapwrap button{padding:0 5px}
+#map{display:block;width:clamp(150px,14vw,208px);aspect-ratio:600/370;cursor:pointer}
+#guide{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:15px;background:#28261ed4;padding:11px 20px;border-radius:30px;font-size:12px;pointer-events:none;transition:opacity .6s}
+#guide b{font-weight:550;letter-spacing:3px}
+#render{position:fixed;bottom:25px;right:26px;border-radius:17px;padding:5px 16px 5px 5px;height:64px;text-align:left;gap:13px}
+#render img{height:52px;width:74px;border-radius:12px;object-fit:cover}
+#render small{display:block;opacity:.7;margin-top:3px;font-size:11px}
+#menu,#help{position:fixed;top:105px;left:26px;width:min(320px,calc(100vw - 42px));padding:10px;border-radius:20px;max-height:calc(100dvh - 124px);overflow:auto;touch-action:pan-y}
+#menu button{width:100%;display:flex;align-items:center;text-align:left;padding:7px 10px;gap:10px;border-radius:12px}
+#menu img{width:48px;height:38px;object-fit:cover;border-radius:7px}
+#menu span{margin-left:auto;color:#e3ddce;font-size:12px}
+#menu .current{background:#f2dec026}
+#help{left:auto;top:82px;right:25px;padding:22px;line-height:1.5;max-height:calc(100dvh - 98px)}
+#help p{margin:11px 0 0;color:#e3e1d8}
+#help b{color:white}#help h2{margin:0;font:25px Georgia}
+#still{position:fixed;inset:0;background:#131511f7;display:grid;grid-template-rows:1fr 76px;align-items:center;justify-items:center;z-index:5}
+#stillImg{width:100vw;height:calc(100dvh - 76px);object-fit:contain}
+#stillnav{display:flex;align-items:center;gap:24px}
+#close{position:absolute;top:20px;right:20px}
+#stick{position:fixed;bottom:21px;left:21px;display:none;width:108px;height:108px;border-radius:100%;touch-action:none}
+#knob{position:absolute;width:43px;height:43px;background:#fff9;border-radius:50%;top:31px;left:31px}
+[hidden]{display:none!important}
+#wait{position:fixed;inset:0;display:grid;place-items:center;background:#272823;text-align:center;padding:22px;line-height:1.7}
+#openMap{position:fixed;bottom:24px;left:22px}
+@media (pointer:coarse),(max-width:820px){
+ #stick{display:block}#guide{display:none}#mapwrap{bottom:141px;left:16px}#openMap{left:18px;bottom:141px}
+ #head{left:16px;top:18px}#tools{top:16px;right:15px;gap:5px}#tools .pill{min-width:37px;height:37px;padding:0 9px}#roomBtn,#fs{display:none}
+ #place{font-size:25px}#menu{left:15px;top:84px;max-height:calc(100dvh - 98px)}
+ #render{right:15px;bottom:20px;height:54px;padding-right:11px;font-size:13px;gap:9px}#render img{height:42px;width:49px}
+ #close{top:12px;right:12px}#stillnav{gap:15px}
+}
+@media(max-width:999px){#guide{display:none}}@media(max-height:460px){#mapwrap{bottom:16px;left:142px}#openMap{bottom:26px;left:142px}}@media(max-width:380px){#place{font-size:21px}}
+
+#help label{display:flex;align-items:center;justify-content:space-between;font-size:14px;cursor:pointer;min-height:34px}
+#help h3{margin:14px 0 6px;font-weight:600;font-size:15px}
+#help input{margin:0;width:36px;height:20px;appearance:none;border-radius:20px;background:#ffffff30;box-shadow:inset 0 0 0 1px #fff3;cursor:pointer}
+#help input:checked{background:#cab28c}
+#help input:before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin:3px;background:white;transition:transform .15s}
+#help input:checked:before{transform:translateX(16px);background:#282721}
+#help .settings{border-top:1px solid #fff3;border-bottom:1px solid #fff3;margin-top:12px;padding:8px 0 10px}
+#help .settings p{font-size:12px;margin:6px 0 0;opacity:.88}
+#help{width:min(355px,calc(100vw - 42px))}
+#shade{background:radial-gradient(ellipse at center,transparent 46%,#311f0d26),linear-gradient(180deg,#271e1670,transparent 21%,transparent 77%,#1d150f52)}
+#info{font-size:16px}
+#wait{background:radial-gradient(ellipse at 50% 30%,#443e31,#211f1a);font:28px Georgia,serif}
+#wait small{font:14px -apple-system,sans-serif;color:#d0c3b0}
+#wait i{display:block;width:130px;height:2px;margin:19px auto;background:linear-gradient(90deg,transparent,#e3c9a2,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:load 1.4s ease-in-out infinite alternate}
+@keyframes load{from{background-position:0 50%}to{background-position:100% 50%}}
+
+#timeBtn,#focusBtn{padding:0 12px}
+#timeBtn[aria-pressed=true]{background:#e8d1ad;color:#3e301e}
+#timeBtn .sun,#timeBtn[aria-pressed=true] .moon{display:none}
+#timeBtn[aria-pressed=true] .sun{display:block}
+#exitFocus{position:fixed;right:18px;top:17px;font-size:13px;opacity:.38;transition:opacity .25s}
+#exitFocus:hover{opacity:1}
+body:not(.immersed) #exitFocus,.immersed :is(#head,#tools,#mapwrap,#menu,#help,#openMap,#guide,#render,#shade){display:none}
+.immersed #stick{opacity:.34}
+.immersed #stick:active{opacity:.96}
+#help .settings{margin-top:9px}
+#help label{gap:16px}
+#help select{font:inherit;background:#f4e7d926;border-radius:9px;padding:4px 7px;border:1px solid #fff4;color:#fff}
+#help option{background:#282722}
+#help .settings h3{margin:8px 0;color:#e3c195;font-weight:500;letter-spacing:1.55px;font-size:11px;text-transform:uppercase}
+#help p{font-size:13px}
+#help{width:min(380px,calc(100vw - 33px))}
+#exitFocus svg{width:16px}
+@media(max-width:850px),(pointer:coarse){#timeBtn span{display:none}#head{max-width:calc(100vw - 151px)}#place{font-size:clamp(18px,5.6vw,25px);text-align:left}#head .small{font-size:9px;letter-spacing:1.1px}#tools{gap:4px}}
+@media(max-width:370px){#head .small{font-size:8px}#place{font-size:17px;gap:6px}#tools{right:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#map{width:clamp(204px,19vw,286px);height:auto}#menu span{font-size:11px}#menu{width:min(360px,92vw)}#head .small{color:#fff}#stillImg{object-fit:contain}#mapwrap .small{letter-spacing:1px}</style>
+<canvas id="view"></canvas><div id="shade"></div>
+<div id="head"><div class="small">ТОЛК · 64 м² &nbsp; / &nbsp; <span id="area"></span></div><button id="place" title="Выбрать комнату"></button></div>
+<div id="tools">
+<button id="roomBtn" class="pill"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM11 3v18M11 14h10M3 9h8"/></svg>Комнаты</button>
+<button id="timeBtn" class="pill" aria-label="Переключить время суток" aria-pressed="false" title="Вечерний свет · L"><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.2A9 9 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span id="timeName">Вечер</span></button>
+<button id="focusBtn" class="pill" title="Скрыть панели · H" aria-label="Скрыть панели"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="info" class="pill" title="Управление и инверсия" aria-label="Управление и инверсия">?</button>
+<button id="fs" class="pill" aria-label="Во весь экран"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+<button class="pill" id="exitFocus" aria-label="Вернуть панели">Панели</button><div id="mapwrap"><div class="small">Примерный план <button id="fold" aria-label="Свернуть план">−</button></div><canvas id="map" width="600" height="370" title="Нажмите на комнату, чтобы перейти"></canvas></div>
+<button class="pill" id="openMap" hidden>План</button>
+<div id="stick"><div id="knob"></div></div>
+<div id="guide"><b>W A S D</b> Ходьба &nbsp;·&nbsp; Зажмите мышь для обзора &nbsp;·&nbsp; Клик по полу — подойти</div>
+<button class="pill" id="render"><img id="thumb" alt=""><div>Рендер комнаты<small>Открыть на весь экран</small></div></button>
+<div id="menu" hidden></div>
+<div id="help" hidden><h2>Управление</h2>
+<div class="settings"><h3>Прогулка</h3>
+<label>Высота глаз<select id="eyes"><option value="1.42">142 см</option><option value="1.57" selected>157 см</option><option value="1.69">169 см</option></select></label>
+<label>Покачивание при ходьбе<input type="checkbox" id="stride" checked></label>
+<label>Звук шагов<input type="checkbox" id="steps"></label>
+<h3>Направление движения</h3>
+<label>Инверсия по горизонтали<input type="checkbox" id="invX" checked></label>
+<label>Инверсия по вертикали<input type="checkbox" id="invY" checked></label>
+<label>Обратное направление ходьбы<input type="checkbox" id="invMove"></label>
+<p id="dirText"></p>
+</div>
+<p><b>W A S D</b> — шагайте вперёд, вбок и назад. Стрелками ↑ ↓ можно идти, а ← → поворачиваться.</p>
+<p>Зажмите кнопку мыши или проведите пальцем, чтобы осмотреться. Нажмите на свободный участок пола, чтобы подойти к нему.</p>
+<p>На сенсорном экране двигайте круг слева. Для быстрого перехода выберите комнату на плане или в списке.</p>
+<p><b>H</b> скрывает и возвращает панели. <b>L</b> меняет освещение. <b>R</b> открывает рендер. <b>Esc</b> возвращает к прогулке.</p>
+<p>Квартира 64 м² из видео показа. Расположение комнат и размеры приблизительные. Высота 2,7 м принята для модели. Мебель и вид из окон условные.</p></div>
+<div id="still" hidden><img id="stillImg" alt=""><div id="stillnav"><button class="pill" id="prev" aria-label="Предыдущий рендер">←</button><span id="caption"></span><button class="pill" id="next" aria-label="Следующий рендер">→</button></div><button id="close" class="pill">✕ &nbsp; К прогулке</button></div>
+<div id="wait"><div>ТОЛК · 64 м²<i></i><small>Загружаю интерьер…</small></div></div>
+<script src="assets/walk-v3.js"></script></html>
