@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ТОЛК · От видеопоказа до встречи с покупателем</title>
-<meta name="description" content="Интерактивный прототип Павла Долгих. Показ квартиры со звуком, 3D-прогулка и прототип системы для менеджеров.">
+<meta name="description" content="Интерактивный прототип Павла Долгих. Показ со звуком, 3D-прогулка, 12 сравнений до и после ремонта и инструменты для менеджеров.">
 <meta name="theme-color" content="#11362e">
 <meta name="robots" content="noindex, noarchive">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ТОЛК · От видеопоказа до встречи с покупателем">
-<meta property="og:description" content="Интерактивный прототип Павла Долгих. Показ квартиры со звуком, 3D-прогулка и прототип системы для менеджеров.">
+<meta property="og:description" content="Интерактивный прототип Павла Долгих. Показ со звуком, 3D-прогулка, 12 сравнений до и после ремонта и инструменты для менеджеров.">
 <meta property="og:image" content="https://skyfreemaan.github.io/tolk-demo/cover.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Интерактивная демонстрация для ТОЛК. Квартира до и после виртуального ремонта">
@@ -165,6 +165,105 @@ header nav{display:none}
  #managerNav{margin-bottom:20px}.headline h2{font-size:30px}
 }
 @media(max-width:400px){.brand small{display:none}header .by{display:block!important}.jump{font-size:16px}#managerNav button{padding:10px 8px;font-size:14px}}
+#managerNav{max-width:608px}
+#managerNav button{text-align:center;white-space:nowrap}
+#comparePanel{padding-top:2px}
+.comparisonLayout{display:grid;grid-template-columns: minmax(0,1.22fr) minmax(315px,1fr);grid-template-rows:auto auto;column-gap:clamp(20px,5vw,76px);align-items:start}
+.compareInfo{align-self:end}
+#frameTitle{font-size:clamp(34px,3.8vw,52px);margin:13px 0;letter-spacing:-.05em}
+#frameDetail{max-width:520px;min-height:3em;font-size:16px}
+.pictureColumn{grid-area:1/2/3/3;align-self:center;display:flex;flex-direction:column;align-items:center;gap:15px}
+#compare{width:clamp(302px,35vh,413px);max-width:100%;isolation:isolate;box-shadow:0 12px 40px #1c302524;user-select:none;-webkit-user-select:none;container-type:inline-size}
+#compare #raw{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#compare #done{z-index:0}
+#compare:after{background:linear-gradient(180deg,#271b141f,transparent 16%,transparent 80%,#150e0680)}
+#compare .pill{pointer-events:none;top:15px;left:13px;padding:5px 12px;font-size:13px}
+#compare .pill.right{left:auto;right:13px}
+#compare .source{pointer-events:none;bottom:15px;left:14px;font-size:10px}
+#compare #split{z-index:3;box-shadow:0 0 5px #0005}
+#split b{top:50%;display:grid;place-items:center;transform:translate(-50%,-50%);width:45px;height:45px}
+#compare svg,#copyFrame svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#compare:focus-within{outline:0}
+#compare:has(:focus-visible){outline:3px solid #477057;outline-offset:4px}
+#slider{inset:0;touch-action:pan-y;cursor:ew-resize}
+#expandView{display:grid;place-items:center;position:absolute;bottom:10px;right:11px;width:40px;height:40px;border-radius:50%;background:#102d29c9;color:white;z-index:6}
+.controlLine,.seg,.compareActions{display:flex;align-items:center;gap:9px}
+.controlLine{justify-content:center;max-width:100%}
+.turn{background:#e5ebe0;border-radius:50%;font-size:21px;width:39px;height:39px;text-align:center;line-height:1;flex:none}
+.seg{gap:2px;background:#e6ebe2;border-radius:40px;padding:3px}
+.seg button{font-size:14px;font-weight:500;line-height:1.2;padding:9px 13px;border-radius:30px;text-align:center}
+.seg button[aria-pressed=true]{color:white;background:#163b31}
+.frameChooser{margin-top:22px;min-width:0}
+#gesture{margin-bottom:13px;font-size:14px}
+#thumbGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 10px}
+#thumbGrid button{min-width:0;color:#415950;display:flex;flex-direction:column;gap:6px;position:relative;font-size:13px;letter-spacing:-.19px;font-weight:500;line-height:1.13}
+#thumbGrid img{display:block;width:100%;aspect-ratio:1.6;border-radius:10px;object-fit:cover;object-position:center 58%;background:#e6decd}
+#thumbGrid button[aria-pressed=true]{color:#102f28;font-weight:700}
+#thumbGrid button[aria-pressed=true] img{outline:2px solid #173e33;outline-offset:2px}
+#thumbGrid button[aria-pressed=true]:after{content:"✓";position:absolute;top:5px;right:5px;font-size:12px;background:#def6b8;color:#123426;width:21px;height:21px;display:grid;place-items:center;border-radius:50%}
+.compareActions{flex-wrap:wrap;margin:23px 0 13px}
+.compareActions .btn{font-size:14px;padding:11px 16px}
+#comparePanel .linkRow{border-top:1px solid var(--border);padding-top:17px;margin-top:27px}
+#comparePanel .linkRow .link{font-size:14px}
+#comparePanel .note{font-size:12px}
+#openMatched{line-height:1.24}
+body.enlarged{overflow:hidden}
+body.enlarged .pictureColumn{position:fixed;inset:0;z-index:50;background:#0d211d;justify-content:center;gap:12px;padding:10px 0 max(13px,env(safe-area-inset-bottom))}
+body.enlarged #compare{width:min(97vw,calc((100dvh - 89px) * .5625));border-radius:14px;margin:0}
+body.enlarged #expandView{font-size:25px;line-height:1;background:#0d211d}
+@media(min-width:831px) and (max-height:850px){
+body:has(#comparePanel:not([hidden])) main{padding-top:20px}
+body:has(#comparePanel:not([hidden])) #managerNav{margin-bottom:19px}
+#frameTitle{font-size:38px;margin:9px 0}
+#frameDetail{font-size:15px}
+.frameChooser{margin-top:13px}
+#thumbGrid img{height:clamp(52px,8.3vh,75px)}
+#thumbGrid{gap:11px}
+.compareActions{margin:17px 0 10px}
+}
+@media(max-width:1000px){#thumbGrid button{font-size:12px}.compareActions .btn{font-size:13px;padding:10px 11px}}
+@media(max-width:830px){
+ .comparisonLayout{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+ .compareInfo{align-self:stretch}
+ #managerNav{max-width:none;gap:5px;margin-bottom:17px}
+ #managerNav button{font-size:clamp(11px,3.2vw,15px);padding:11px 5px}
+ #frameTitle{font-size:29px;letter-spacing:-1px;margin:5px 0 0}
+ #frameDetail{display:none}
+ #frameLabel{font-size:10px}
+ .pictureColumn{width:100%;gap:12px}
+ #compare{width:clamp(219px,min(32vh,86vw),370px);border-radius:18px}
+ #compare .pill{top:12px;left:11px;font-size:11px}
+ #compare .pill.right{left:auto;right:11px}
+ .frameChooser{margin-top:0}
+ #gesture{font-size:12px;text-align:center}
+ #thumbGrid{display:flex;gap:12px;scroll-snap-type:x proximity;overflow-x:auto;padding:5px 5px 9px;overscroll-behavior-x:contain;scrollbar-width:thin}
+ #thumbGrid button{flex:0 0 89px;scroll-snap-align:center;font-size:12px}
+ #thumbGrid img{height:62px}
+ .seg button{padding:10px 12px;font-size:13px}
+ .compareActions{margin:12px 0;gap:7px}
+ .compareActions .btn{padding:10px 9px;font-size:13px;flex:auto;gap:5px}
+ #comparePanel .linkRow{margin-top:17px}
+}
+@media(max-width:370px){.turn{width:35px;height:35px}.controlLine{gap:5px}.seg button{padding:10px 9px;font-size:12px}.compareActions .btn{font-size:12px}#copyFrame svg{display:none}}
+#compare[aria-busy=true] img,#compare[aria-busy=true] .pill,#compare[aria-busy=true] #split{visibility:hidden}
+#compare[aria-busy=true]:before{content:"Загрузка…";position:absolute;inset:0;display:grid;place-items:center;color:#173c31}
+#compare #split{left:clamp(0px,var(--pos),100%)}
+#compare #split b{pointer-events:none}
+#compare #raw{z-index:1}
+#compare:after{z-index:1}
+#compare .source{z-index:2}
+body.enlarged .pictureColumn{align-self:stretch;width:100vw;height:100dvh}
+body.enlarged .controlLine{flex-shrink:0}
+body.enlarged #compare{width:min(97vw,calc((100dvh - 84px - env(safe-area-inset-bottom,0px)) * .5625))}
+body.enlarged #expandView{width:36px;height:36px}
+@media(max-height:500px) and (orientation:landscape){
+body.enlarged .pictureColumn{flex-direction:row;gap:14px}
+body.enlarged #compare{width:calc((100dvh - 26px) * .5625)}
+body.enlarged .controlLine,body.enlarged .seg{flex-direction:column}
+body.enlarged .seg{border-radius:16px}
+body.enlarged #compare .pill{padding:3px 6px;font-size:10px;top:8px;left:8px}
+body.enlarged #compare .pill.right{left:auto;right:8px}
+}
 </style></head>
 <body><div id="root">
 <header><button class="brand" data-go="0">ТОЛК<small>Демо для встречи</small></button>
@@ -189,11 +288,11 @@ header nav{display:none}
 <span>3D-прогулка<small>Свободное движение, дневной и вечерний свет</small></span><i>↗</i></a>
 <button class="jump" data-go="1">
 <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4ZM8 9h8m-8 4h5"/></svg></span>
-<span>Система для менеджеров<small>Заявка, ответ клиенту и напоминание о встрече</small></span><i>→</i></button>
+<span>Система для менеджеров<small>Заявка, 12 сравнений до и после ремонта, итоги показа</small></span><i>→</i></button>
 <p class="note">Планировка в 3D восстановлена по видео. Отделка и мебель показаны для примера.</p>
 </div>
 </div></section>
-<div id="managerNav" hidden><button data-go="1">Новая заявка</button><button data-go="2">После показа</button></div><section id="lead" hidden>
+<div id="managerNav" hidden><button data-go="1">Новая заявка</button><button data-go="3">До / После</button><button data-go="2">После показа</button></div><section id="lead" hidden>
 <div class="headline"><h2>Покупатель написал<br>«ПАРКИНГ». Что дальше?</h2><p>Попробуйте ответить за покупателя. Появится черновик для менеджера. Это учебная заявка без отправки сообщений.</p></div>
 <div class="cols"><div class="card">
 <div class="row between"><span class="label">Диалог по сценарию</span><button class="reset" id="reset">Начать заново</button></div>
@@ -203,7 +302,7 @@ header nav{display:none}
 <div class="row between"><span class="label">Карточка для CRM</span><span class="chip" id="status"></span></div>
 <div class="fields" id="fields"></div>
 <div class="label">Черновик ответа</div><p id="reply"></p>
-<div class="cta"><button class="btn lime" id="copyReply">Копировать ответ</button><button class="btn light" id="saveLead">Сохранить заявку</button></div>
+<div class="cta"><button class="btn lime" id="copyReply">Копировать ответ</button><button class="btn light" id="saveLead">Сохранить заявку</button><button class="btn light" id="showLeadView">Показать до и после ↗</button></div>
 <small>Перед ответом менеджер сверяет наличие квартиры и условия акции с застройщиком. Интеграции с CRM и мессенджером в демо нет.</small>
 </div></div>
 <div class="linkRow"><button class="link" data-go="0">← Назад к ролику</button><button class="link" data-go="2">Итоги показа →</button></div>
@@ -224,7 +323,41 @@ header nav{display:none}
 <div id="todo"></div>
 <div class="label" style="margin:24px 0 10px">Черновик для покупателя</div>
 <p id="followMessage" style="color:white;font-size:17px"></p>
-<div class="cta"><button class="btn lime" id="copyFollow">Копировать ответ</button><button id="matchRoom" class="btn light">Открыть в 3D</button></div>
+<div class="cta"><button id="openMatched" class="btn light">До / После</button><button class="btn lime" id="copyFollow">Копировать ответ</button><button id="matchRoom" class="btn light">Открыть в 3D</button></div>
 <small>Текст собран по шаблону. Если в заметке есть отрицание, несколько дат или противоречивые пожелания, перепроверьте их вручную.</small>
 </div></div>
-<div class="linkRow"><button class="link" data-go="1">← К заявке</button><button class="link" data-go="0">Вернуться к показу →</button></div></section></main><footer><span>Съёмка · @golushko_oleg_rieltor</span><span>Прототип ТОЛК · Без отправки сообщений</span></footer></div><div id="toast" hidden></div><script src="assets/demo.js?v=4"></script></body></html>
+<div class="linkRow"><button class="link" data-go="1">← К заявке</button><button class="link" data-go="0">Вернуться к показу →</button></div></section><section id="comparePanel" hidden>
+<div class="comparisonLayout">
+<div class="compareInfo">
+<div class="label tag" id="frameLabel"></div>
+<h2 id="frameTitle" aria-live="polite"></h2>
+<p id="frameDetail"></p>
+</div>
+<div class="pictureColumn">
+<div id="compare" style="--pos:40%" role="group" aria-label="Сравнение съёмки и варианта ремонта">
+<img id="done" draggable="false" alt="Вариант ремонта">
+<img id="raw" draggable="false" alt="Кадр из показа">
+<div id="leftLabel" class="pill">До</div><div id="rightLabel" class="pill right">После · ИИ</div>
+<div id="split" aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></b></div>
+<input id="slider" type="range" min="0" max="100" step="1" value="40" aria-label="Доля исходной фотографии" aria-describedby="gesture">
+<span class="source">Съёмка · @golushko_oleg_rieltor</span>
+<button id="expandView" aria-label="Увеличить сравнение" title="Увеличить"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div>
+<div class="controlLine">
+<button class="turn" id="backImage" aria-label="Предыдущий кадр">←</button>
+<div class="seg" role="group" aria-label="Режим сравнения">
+<button data-split="100">До</button><button data-split="50">Сравнить</button><button data-split="0">После</button></div>
+<button class="turn" id="forwardImage" aria-label="Следующий кадр">→</button>
+</div>
+</div>
+<div class="frameChooser">
+<p id="gesture">Двигайте ползунок на фото или выберите другой ракурс.</p>
+<div id="thumbGrid" role="group" aria-label="Все ракурсы"></div>
+<div class="compareActions"><button class="btn" id="copyFrame"><svg viewBox="0 0 24 24"><path d="M9 15l6-6m-2-3 2-2a4.25 4.25 0 0 1 6 6l-4 4a4.25 4.25 0 0 1-6 0m0 4-2 2a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/></svg>Скопировать ссылку</button>
+<a class="btn light" href="./walk/?v=4" target="_blank" rel="noopener" id="frameWalk">Открыть в 3D ↗</a></div>
+<p class="note">Слева — кадр из видео, справа — идея ремонта. Мебель, размеры и вид из окон на визуализации условны.</p>
+</div>
+</div>
+<div class="linkRow"><button class="link" data-go="0">← К видеопоказу</button><button class="link" data-go="2">После показа →</button></div>
+</section>
+</main><footer><span>Съёмка · @golushko_oleg_rieltor</span><span>Прототип ТОЛК · Без отправки сообщений</span></footer></div><div id="toast" hidden></div><script src="assets/demo.js?v=5"></script></body></html>
