@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТОЛК · От видеопоказа до встречи с покупателем</title>
+<meta name="description" content="Интерактивный прототип Павла Долгих. Виртуальная отделка, обработка заявки, задачи после показа и генератор рекламных карточек.">
+<meta name="theme-color" content="#11362e">
+<meta name="robots" content="noindex, noarchive">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ТОЛК · От видеопоказа до встречи с покупателем">
+<meta property="og:description" content="Интерактивный прототип Павла Долгих. Виртуальная отделка, обработка заявки, задачи после показа и генератор рекламных карточек.">
+<meta property="og:image" content="https://skyfreemaan.github.io/tolk-demo/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Интерактивная демонстрация для ТОЛК. Квартира до и после виртуального ремонта">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2311362e'/%3E%3Cpath d='M13 18H51M32 18V51' stroke='%23dcf4ac' stroke-width='8'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} :root{--ink:#122f29;--muted:#526c62;--paper:#f5f5ee;--border:#d7dfd6;--lime:#dcf4ac;--dark:#11362e;--green:#256446}
+body{margin:0;color:var(--ink);font:16px/1.48 'Helvetica Neue',Arial,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}button{border:none;background:none;padding:0;text-align:left}a{color:inherit;text-underline-offset:4px}button:hover,a:hover{filter:brightness(.91)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8db761;outline-offset:3px}
+#root{max-width:1370px;margin:auto;padding:0 4.5%}
+header,.brand,nav,.row,.cta,.tabs,.hint,.tag,.switch,.btn,.metricbar{display:flex;align-items:center}header{justify-content:space-between;min-height:84px;border-bottom:1px solid var(--border);gap:18px}
+.brand{font-size:26px;letter-spacing:-1.6px;font-weight:800;gap:12px}
+.brand small{font-size:10px;text-transform:uppercase;max-width:80px;color:#527163;letter-spacing:1.2px;font-weight:600;line-height:1.4;border-left:1px solid #b7c8b9;padding-left:13px}
+nav{gap:7px;flex-wrap:wrap}nav button,.tabs button{border-radius:28px;padding:10px 16px;font-weight:500;font-size:14px;white-space:nowrap}nav button.active,.tabs button.active{background:var(--dark);color:white}nav button:not(.active):hover,.tabs button:not(.active):hover{background:#e8ebdf}
+nav em{font-size:11px;font-style:normal;opacity:.65;margin-right:6px}
+header .by{font-size:12px;text-align:right;color:var(--muted)}
+main{padding:32px 0 42px}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:500;line-height:1.065;letter-spacing:-.043em}h1{font-size:clamp(42px,4.6vw,73px)}h2{font-size:clamp(34px,3vw,49px)}h3{font-size:21px;letter-spacing:-.5px;line-height:1.17;font-weight:550}
+em.serif{font-family:Georgia,serif;font-weight:400;color:#477057}p{color:var(--muted)}small,.tiny{font-size:12px;line-height:1.5;color:var(--muted)}
+.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.6px;color:#567265;line-height:1.4}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center}
+.intro{padding:0 0 0 3%}
+.intro h1{margin:17px 0 18px}.intro>p{max-width:525px;font-size:18px;line-height:1.51}
+.tag{gap:9px}.tag:before{content:'';width:8px;height:8px;border-radius:20px;background:#568058}
+#compare{width:clamp(310px,min(100%,39.7vh),432px);aspect-ratio:9/16;position:relative;overflow:hidden;border-radius:26px;background:#e1d6c3;box-shadow:0 19px 49px #253c301c;margin:auto;touch-action:pan-y}
+#compare img,.mediaBack{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;pointer-events:none}
+#compare #raw{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#compare:after{content:'';position:absolute;inset:0;background:linear-gradient(#121d1b51,transparent 17%,transparent 80%,#091712a6);pointer-events:none}
+#slider{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:4}
+#compare:focus-within{outline:3px solid #729564;outline-offset:5px}
+#split{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fcfff0;box-shadow:0 0 8px #0001;z-index:2;pointer-events:none}
+#split b{position:absolute;top:57%;transform:translate(-49%,-50%);background:var(--lime);font:500 24px/46px Arial;border-radius:50%;width:46px;color:var(--ink);text-align:center;box-shadow:0 2px 20px #0003}
+#compare .pill{position:absolute;top:20px;z-index:3;left:17px;color:white;background:#14332bc7;border-radius:50px;padding:6px 12px;font-size:12px}
+#compare .pill.right{left:auto;right:17px;background:#e2f7baff;color:var(--ink)}
+#compare .source{position:absolute;left:16px;bottom:15px;z-index:3;font-size:11px;color:white}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px;justify-content:center}
+.switch{gap:20px;font-size:13px;color:var(--muted)}.switch button{border-bottom:1px solid #96a99c}.switch b{font-weight:500}
+.roomGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 16px;max-width:530px}
+.roomGrid button{border:1px solid #d5dccf;padding:5px;background:#fcfcf9;border-radius:14px;overflow:hidden;font-size:13px;text-align:center}
+.roomGrid button.selected{background:#173c31;color:white;border-color:#173c31}
+.roomGrid button img{width:100%;aspect-ratio:1.42;object-fit:cover;object-position:50% 62%;border-radius:9px;display:block;margin:0 0 6px}
+#roomText{font-size:14px;max-width:520px;min-height:43px}
+.cta{gap:10px;flex-wrap:wrap;margin:23px 0 18px}
+.btn{justify-content:center;gap:10px;font-size:15px;font-weight:500;background:var(--dark);color:white;border-radius:12px;padding:14px 21px;min-height:47px;text-decoration:none}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.light{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px #b1c2b5}
+.btn.block{width:100%}
+.btn i{font-style:normal;font-size:19px;line-height:1}
+.note{max-width:510px;font-size:12px;color:#61766d}
+.headline{margin:5px 0 24px;display:flex;gap:22px;align-items:center;justify-content:space-between}
+.headline p{max-width:380px;font-size:15px}
+.cols,.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.card{background:#fff;border:1px solid #e1e7de;border-radius:22px;padding:clamp(20px,2.4vw,36px);min-width:0}
+.dark{background:var(--dark);color:white;border-color:transparent}.dark .label,.dark p,.dark small,.dark .tiny{color:#c1d5c9}.dark .label{color:#dff0b0}
+.between{justify-content:space-between;gap:10px}
+.row{gap:12px;flex-wrap:wrap}
+.chat{border-top:1px solid var(--border);margin-top:19px;padding-top:15px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:15px}
+.bubble{padding:12px 15px;max-width:92%;border-radius:15px 15px 15px 3px;background:#f0f3ed}
+.bubble.me{align-self:flex-end;background:#e0efcf;border-radius:15px 15px 3px 15px}
+.bubble small{display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.choices button{font-size:14px;border:1px solid #becfc1;background:#fff;padding:9px 13px;border-radius:12px}
+.choices button.sel{background:var(--dark);color:white;border-color:transparent}
+.choices button:hover{border-color:var(--dark)}
+.reset{color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.chip{display:inline-flex;font-size:12px;line-height:1.3;color:#254133;background:#ddf0c2;padding:8px 13px;border-radius:50px;align-items:center;font-weight:500}
+.fields{margin:20px 0 16px}
+.fields>div{display:grid;grid-template-columns:30% 1fr;gap:10px;border-top:1px solid #ffffff29;padding:11px 0;font-size:15px}
+.fields span{font-size:13px;color:#b1ccbf}
+#reply{white-space:pre-line;font-size:16px;color:#fff;margin-top:10px}
+.dark .btn.light{color:white;box-shadow:inset 0 0 0 1px #779080}
+.linkRow{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.link{font-size:15px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+#sale{display:grid;grid-template-columns:1.26fr 1fr;gap:6%;align-items:center}
+#pic{display:block;max-height:74vh;width:auto;max-width:100%;height:auto;margin:auto;border-radius:18px;box-shadow:0 17px 48px #0b361622}
+#post{margin-top:13px;padding:19px;border-radius:15px;background:#fcfdf9;white-space:pre-wrap;min-height:120px;border:1px solid var(--border);font-size:16px;resize:vertical;width:100%;height:170px}
+#promo h2{margin-bottom:13px}
+#promo .label{display:block;margin-top:20px}
+#promo .intro{padding-left:0}
+#plan .card p{font-size:15px}
+#plan .card h3{margin:9px 0 14px}
+#plan .card h2{margin:8px 0 15px}
+#plan .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#plan .cards .card{padding:24px}
+#plan .cards h3{font-size:20px}
+.metricbar{margin:20px 0;gap:0;align-items:stretch}
+.metricbar>div{flex:1;background:#e7ecdF;padding:20px;border-right:1px solid #c9d2c4}
+.metricbar>div:first-child{border-radius:18px 0 0 18px}.metricbar>div:last-child{border-radius:0 18px 18px 0;border:none}
+.metricbar label{font-size:13px;color:var(--muted);display:block}.metricbar input{max-width:118px;font-size:27px;border:0;border-bottom:1px solid #97ada0;background:transparent;padding:4px 0;display:block}
+.metricbar .result{background:var(--dark);color:var(--lime)}.metricbar .result b{font-size:28px;font-weight:500}.result small{color:white}
+.accord{margin:20px 0}details{border-top:1px solid #bfcfc1;padding:15px 0}
+summary{font-size:18px;font-weight:500;cursor:pointer}details p{max-width:900px;margin-top:10px}
+#coach p{margin:15px 0}#answer{margin-top:16px;background:#e9f2df;padding:14px 16px;border-radius:12px}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);border-radius:15px;padding:15px 22px;background:#112c24;color:white;z-index:20;box-shadow:0 4px 20px #0002;text-align:center;width:max-content;max-width:90vw}
+dialog{background:#101f1b;color:white;border:none;border-radius:16px;width:max-content;max-width:94vw;padding:12px}
+dialog::backdrop{background:#06140dd4}
+dialog video{display:block;width:auto;height:77vh;max-width:86vw;border-radius:9px;object-fit:contain}
+dialog .row{padding:2px 5px 10px}
+footer{padding:21px 0;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(min-width:1450px){#root{padding:0 35px}}
+@media(max-width:1100px){.by{display:none}.intro{padding-left:0}#root{padding:0 3.5%}.hero{gap:2%}.intro>p{font-size:16px}nav button{padding:9px 11px}.roomGrid{gap:5px}.btn{padding:13px 15px;font-size:14px}}
+@media(max-width:830px){header{flex-wrap:wrap;gap:11px;padding:16px 0}.brand{font-size:23px}.brand small{max-width:180px}.by{display:block!important}.by br{display:none}.by span{display:none}nav{width:100%;order:3;gap:4px;justify-content:space-between}nav button{font-size:13px;padding:9px}nav em{display:none}main{padding:21px 0 28px}
+ .hero,#sale,.cols,.two{display:flex;flex-direction:column;gap:18px}.intro{display:contents}.intro .tag{order:-4}.intro h1{order:-3;margin:0;font-size:41px}.intro>p:first-of-type{order:-2;margin-top:-5px}.stage{order:-1}.intro .roomGrid{margin:0 auto;width:100%}.intro .cta{margin:0}.intro>p,#roomText{max-width:100%}#compare{width:min(68vw,292px)}.intro .note{font-size:12px}.headline{display:block;margin-bottom:15px}.headline h2{font-size:34px}.headline p{margin-top:10px}.card{padding:21px 18px}.fields>div{grid-template-columns:29% 1fr}#plan .cards{grid-template-columns:1fr}.metricbar{display:grid;grid-template-columns:1fr 1fr}.metricbar>div{border:1px solid #cdd7c9;border-radius:0!important;padding:14px}.metricbar label{font-size:12px}.metricbar .result b{font-size:24px}.by{font-size:11px!important}.btn{font-size:14px}#promo .intro{display:block}#promo .cta{margin-top:10px}#pic{height:auto;max-height:none;max-width:min(100%,390px)}.switch{gap:14px}.roomGrid button{font-size:12px}#sale{gap:23px}.intro .cta .btn{flex-grow:1}.linkRow{align-items:flex-start}.intro h1 br{display:none}}
+@media(max-width:430px){nav button{font-size:12px;padding:8px 7px}.intro h1{font-size:36px}.by{display:none!important}.intro>p{font-size:15px}#root{padding:0 4%}.brand small{font-size:9px}.btn{font-size:13px}.stage{gap:8px}.hero{gap:14px}}
+#memo,#remind{display:block;width:100%;border:1px solid #cdd8cf;background:#f8f9f4;border-radius:12px;padding:12px;margin:9px 0;resize:vertical;font:inherit;min-width:0}#memo{min-height:145px}#todo{margin-top:11px}.job{padding:10px 0;border-bottom:1px solid #ffffff27}.job:before{content:'↗';margin-right:11px;color:#dcf4ac}button:disabled{opacity:.42;cursor:default}
+@media(min-width:831px) and (max-width:1180px){header .by{display:none}nav button{padding:8px 11px}}
+@media(max-width:430px){nav button{font-size:12px;padding:8px 6px}}
+@media(max-width:358px){nav button{font-size:11px;padding:8px 4px}}
+
+@media (max-width:830px){.hero .intro .cta{order:-2;margin:0}.hero .intro .cta button{flex-grow:1}.hero .intro>p:first-of-type{order:-3}.hero .intro .tag{order:-5}.hero .intro h1{order:-4}.hero .stage{order:-1}.hero .intro{display:contents}#compare{width:min(65vw,300px)}}
+@media (max-width:360px){.hero .intro .cta button{font-size:12px;padding:12px 8px}nav button{padding:8px 4px;font-size:11px}}
+#film{max-height:calc(100dvh - 108px)}
+#png:disabled{opacity:.5}
+#slider{touch-action:pan-y}
+</style></head>
+<body><div id="root">
+<header><button class="brand" data-go="0">ТОЛК<small>Демо для встречи</small></button>
+<nav><button data-go="0" class="active"><em>01</em>Показ</button><button data-go="1"><em>02</em>Заявка</button><button data-go="2"><em>03</em>Итоги</button><button data-go="3"><em>04</em>Контент</button><button data-go="4"><em>05</em>Пилот</button></nav>
+<div class="by">Павел Долгих<br><span> Развитие и цифровизация</span></div></header>
+<main>
+<section id="home">
+<div class="hero">
+<div class="intro">
+<div class="label tag">Екатеринбург &nbsp; / &nbsp; Евротрёшка &nbsp; / &nbsp; 64 м²</div>
+<h1>Как здесь <em class="serif">жить?</em></h1>
+<p>Во время показа покупатель спрашивает, где поставить диван и хватит ли места для работы. Передвиньте разделитель и покажите один из вариантов.</p>
+<div class="roomGrid" id="rooms"></div>
+<p id="roomText"></p>
+<div class="cta"><button class="btn" id="play"><i>▶</i> Ролик · 27 сек.</button><button class="btn light" data-go="1">Разобрать заявку <i>→</i></button></div>
+<div class="note">Четыре кадра из одной съёмки. Мебель, отделка и вид за окнами на визуализациях условны. Размеры нужно проверить по обмерному плану.</div>
+</div>
+<div class="stage">
+<div id="compare" style="--pos:36%">
+<img id="done" alt="Визуализация меблировки"><img id="raw" alt="Исходный кадр">
+<div class="pill" id="leftLabel">Съёмка</div><div class="pill right" id="rightLabel">Идея ремонта</div>
+<div id="split"><b>↔</b></div>
+<input type="range" min="0" max="100" value="36" id="slider" aria-label="Сравнить съёмку и вариант отделки"><div class="source">Съёмка · @golushko_oleg_rieltor</div>
+</div>
+<div class="switch"><button data-side="100">До</button><button data-side="50">Сравнить</button><button data-side="0">С мебелью</button></div>
+</div></div></section>
+<section id="lead" hidden>
+<div class="headline"><h2>Покупатель написал<br>«ПАРКИНГ». Что дальше?</h2><p>Попробуйте ответить за покупателя. Появится черновик для менеджера. Это учебная заявка без отправки сообщений.</p></div>
+<div class="cols"><div class="card">
+<div class="row between"><span class="label">Диалог по сценарию</span><button class="reset" id="reset">Начать заново</button></div>
+<div id="chat" class="chat"></div><div id="question"></div>
+</div>
+<div class="card dark">
+<div class="row between"><span class="label">Карточка для CRM</span><span class="chip" id="status"></span></div>
+<div class="fields" id="fields"></div>
+<div class="label">Черновик ответа</div><p id="reply"></p>
+<div class="cta"><button class="btn lime" id="copyReply">Копировать ответ</button><button class="btn light" id="saveLead">Сохранить заявку</button></div>
+<small>Перед ответом менеджер сверяет наличие квартиры и условия акции с застройщиком. Интеграции с CRM и мессенджером в демо нет.</small>
+</div></div>
+<div class="linkRow"><button class="link" data-go="0">← Назад к ролику</button><button class="link" data-go="2">Что делать после показа →</button></div>
+</section>
+<section id="follow" hidden>
+<div class="headline"><h2>Показ закончился.<br>Что обещали клиенту?</h2><p>Вставьте короткую заметку без персональных данных. Прототип выделит знакомые темы по ключевым словам. Проверьте результат перед использованием.</p></div>
+<div class="cols"><div class="card">
+<div class="row between"><span class="label">Заметка менеджера</span><button class="reset" id="sample">Другой пример</button></div>
+<textarea id="memo" rows="6" aria-label="Заметка после показа"></textarea>
+<p class="tiny">Для примера попробуйте «нужна детская», «паркинг», «ипотека», «ответить в чате», «завтра в 15:00».</p>
+<div class="label" style="margin:22px 0 11px">Следующий контакт</div>
+<label for="remind" class="tiny">Местное время на этом устройстве</label>
+<input id="remind" type="datetime-local">
+<div id="remindHint" class="tiny"></div>
+<div class="cta"><button class="btn" id="ics">Скачать напоминание ↓</button><button class="btn light" id="summary">Итог для CRM ↓</button></div>
+<div class="note">Заметка обрабатывается в этом окне. Данные не отправляются. Календарное событие появится только после импорта файла.</div></div>
+<div class="card dark"><div class="label">Что подготовить</div>
+<div id="todo"></div>
+<div class="label" style="margin:24px 0 10px">Черновик для покупателя</div>
+<p id="followMessage" style="color:white;font-size:17px"></p>
+<div class="cta"><button class="btn lime" id="copyFollow">Копировать ответ</button><button id="matchRoom" class="btn light">Показать вариант</button></div>
+<small>Текст собран по шаблону. Если в заметке есть отрицание, несколько дат или противоречивые пожелания, перепроверьте их вручную.</small>
+</div></div>
+<div class="linkRow"><button class="link" data-go="1">← К заявке</button><button class="link" data-go="3">Как ускорить подготовку рекламы →</button></div>
+</section>
+<section id="promo" hidden><div id="sale">
+<div class="intro"><h2>Одна планировка.<br><em class="serif">Три причины</em> посмотреть.</h2>
+<p>Другой объект из примера — 1+ в Академическом, 34,2 м². Выберите, что важно клиенту. Текст и карточка для публикации изменятся вместе.</p>
+<div class="label">Главный запрос</div><div id="purpose" class="choices"></div>
+<div class="label">Формат карточки</div><div class="choices" id="ratio"><button data-ratio="story" class="sel">Сторис · 9∶16</button><button data-ratio="post">Лента · 4∶5</button></div>
+<div class="label">Текст для менеджера · можно редактировать</div>
+<textarea id="post" aria-label="Текст публикации"></textarea>
+<div class="cta"><button class="btn" id="png">Скачать карточку ↓</button><button class="btn light" id="copyPost">Копировать текст</button></div>
+<div class="note">Отделка и мебель — идеи для обсуждения. Перед публикацией менеджер проверяет наличие и актуальные условия.</div>
+</div>
+<div><canvas id="pic" width="1080" height="1920"></canvas></div>
+</div><div class="linkRow"><button class="link" data-go="1">← Обработка заявки</button><button class="link" data-go="4">Как проверить эффект в продажах →</button></div>
+</section>
+<section id="plan" hidden>
+<div class="headline"><h2>Пилот на 30 дней</h2><p>Предложение для ТОЛК. Один жилой комплекс, три планировки, два менеджера. Основной результат — состоявшиеся показы из входящих обращений.</p></div>
+<div class="cards">
+<div class="card"><div class="label">Дни 1–5</div><h3>Найти потери</h3><p>Руководитель продаж берёт 30 последних обращений. Фиксируем время ответа, причины отказа и долю заявок без следующего шага.</p></div>
+<div class="card"><div class="label">Дни 6–12</div><h3>Запустить один маршрут</h3><p>Маркетолог готовит три пары «до и после». Подключаем один источник заявок, назначение ответственного и напоминание. Менеджер подтверждает сообщения.</p></div>
+<div class="card"><div class="label">Дни 13–30</div><h3>Сравнить с текущей работой</h3><p>Внутри одного источника случайно делим обращения между двумя сценариями. Оба менеджера работают с обеими группами. Цены и условия одинаковые.</p></div>
+</div>
+<div style="margin-top:28px" class="label">Что измеряем · введите данные двух групп</div>
+<div class="metricbar"><div><label for="nA">Обычные заявки</label><input id="nA" type="number" min="0" max="99999" value="50"></div><div><label for="sA">Прошли показ</label><input id="sA" type="number" min="0" max="99999" value="8"></div><div><label for="nB">Заявки с демо</label><input id="nB" type="number" min="0" max="99999" value="50"></div><div><label for="sB">Прошли показ</label><input id="sB" type="number" min="0" max="99999" value="11"></div><div class="result"><small>Разница</small><br><b id="delta"></b></div></div>
+<p id="math"></p>
+<div class="note" style="margin:7px 0 25px;max-width:none">При открытии показаны условные числа. Считаем уникальные обращения и факт показа за 7 дней с момента обращения. Последнюю неделю наблюдаем до 37-го дня. При малой выборке продлеваем тест.</div>
+<div class="two">
+<div class="card dark"><span class="label">Решение руководителя</span><h3>Когда расширять пилот</h3><p>До старта согласуем стоимость дополнительного показа и минимальный полезный прирост. Проверим, сколько времени ушло на материалы и ответ клиенту, сколько было ошибок и жалоб.</p><p style="margin-top:12px">Если эффект повторяется и затраты приемлемы, подключаем следующий ЖК. Отдельно следим за бронями и сделками по мере созревания заявок.</p></div>
+<div class="card" id="coach"><span class="label">Тренажёр менеджера</span><h3>«Паркинг точно в подарок?»</h3><p>Как ответить, если менеджер ещё не сверил условия?</p><div class="choices"><button data-coach="0">Да, он идёт со всеми квартирами</button><button data-coach="1">Проверю условия по вашей квартире. Какой лот вы смотрите?</button><button data-coach="2">Приезжайте, на месте всё расскажем</button></div><div id="answer" hidden></div></div>
+</div>
+<div class="accord"><details><summary>Что можно автоматизировать следующим этапом</summary><p>После звонка — резюме, возражения и дата следующего контакта для проверки менеджером. Перед встречей — маршрут и напоминание. После показа — сравнение двух объектов по запросам семьи. Для руководителя — заявки без движения и разбор сложных разговоров на обезличенных примерах.</p></details>
+<details><summary>Что понадобится от ТОЛК</summary><p>Ответственный со стороны продаж, актуальный источник данных об объектах и акциях, тестовый доступ к CRM и согласованный канал приёма заявок. Сначала работаем на учебных данных. Условия и внешние сообщения подтверждает сотрудник.</p></details></div>
+<div class="linkRow"><button data-go="0" class="btn">Вернуться к демонстрации</button><a target="_blank" rel="noopener" class="link" href="https://skyfreemaan.github.io/apartment-66/?v=83cd5e8">Отдельный 3D-тур · квартира 71,93 м² ↗</a></div>
+</section>
+</main><footer><span>Павел Долгих &nbsp; / &nbsp; Предложение для ТОЛК</span><span>Прототип · Учебные данные · Без отправки клиентам</span></footer>
+</div>
+<dialog id="movie"><div class="row between"><small style="color:#f2f4ee">Квартира 64 м² · Без звука</small><button id="close" aria-label="Закрыть">Закрыть ✕</button></div><video controls playsinline muted id="film" preload="none"></video></dialog>
+<div id="toast" hidden></div>
+<script src="assets/demo.js"></script></body></html>
